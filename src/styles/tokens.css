@@ -1,0 +1,221 @@
+/**
+ * ORBIT Design Tokens
+ * Structured per W3C DTCG Specification & UI/UX Pro Max Architecture
+ * Tier 1: Primitives -> Tier 2: Semantics -> Tier 3: Components
+ * Supports Dual-Theme Architecture: Dark (Default) & Light (Aerospace Editorial)
+ */
+
+:root {
+  /* ==========================================================================
+     TIER 1: PRIMITIVE TOKENS (Static Across Themes)
+     ========================================================================== */
+
+  /* Dark Palette Primitives */
+  --color-void-950: #070A12;
+  --color-void-900: #0B0E17;
+  --color-navy-900: #101A2E;
+  --color-navy-800: #162238;
+  --color-navy-700: #1E2F4C;
+  --color-cosmic-400: #59BFFF;
+  --color-cosmic-500: #38A9F5;
+  --color-cosmic-600: #1D8FE0;
+  --color-nebula-400: #947CFF;
+  --color-nebula-500: #7C5CFC;
+  --color-stardust-400: #8993A6;
+  --color-stardust-300: #A2ABBD;
+  --color-moon-100: #F1F4FA;
+  --color-moon-200: #E2E7F2;
+
+  /* Light Palette Primitives (Aerospace Editorial) */
+  --color-aero-bg: #E9EEF4;
+  --color-aero-surface: #FFFFFF;
+  --color-aero-elevated: #DCE5EE;
+  --color-aero-text-primary: #17263A;
+  --color-aero-text-secondary: #52657B;
+  --color-aero-text-muted: #7E90A5;
+  --color-aero-accent: #287DB5;
+  --color-aero-accent-hover: #1E6B9E;
+  --color-aero-accent-active: #165680;
+  --color-aero-border: #CCD6E1;
+  
+  /* Status Primitives */
+  --color-status-nominal: #2EE59D;
+  --color-status-warning: #FFB347;
+  --color-status-critical: #FF5C5C;
+
+  /* Typography Primitives */
+  --font-space-grotesk: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-inter: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", monospace;
+
+  /* Spacing Scale (Base: 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Motion Primitives */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-cinematic: 600ms;
+}
+
+/* ==========================================================================
+   TIER 2: SEMANTIC TOKENS — DARK MODE (DEFAULT)
+   ========================================================================== */
+:root,
+html.dark {
+  /* Surfaces */
+  --semantic-surface-canvas: #070A12;
+  --semantic-surface-panel: rgba(16, 26, 46, 0.7);
+  --semantic-surface-panel-solid: #101A2E;
+  --semantic-surface-panel-hover: rgba(22, 34, 56, 0.85);
+  --semantic-surface-elevated: rgba(30, 47, 76, 0.85);
+  --semantic-surface-glass: rgba(16, 26, 46, 0.65);
+  --semantic-surface-subtle: rgba(241, 244, 250, 0.05);
+
+  /* Typography Intent */
+  --semantic-text-primary: #F1F4FA;
+  --semantic-text-secondary: #8993A6;
+  --semantic-text-muted: #5E697E;
+  --semantic-text-accent: #59BFFF;
+  --semantic-text-inverse: #070A12;
+
+  /* Action & Interaction */
+  --semantic-action-primary-bg: #59BFFF;
+  --semantic-action-primary-fg: #070A12;
+  --semantic-action-primary-hover: #38A9F5;
+  --semantic-action-primary-active: #1D8FE0;
+  
+  --semantic-action-secondary-bg: transparent;
+  --semantic-action-secondary-fg: #F1F4FA;
+  --semantic-action-secondary-border: rgba(137, 147, 166, 0.35);
+  --semantic-action-secondary-hover-bg: rgba(241, 244, 250, 0.08);
+
+  /* Borders & Dividers */
+  --semantic-border-subtle: rgba(137, 147, 166, 0.18);
+  --semantic-border-active: rgba(89, 191, 255, 0.4);
+  --semantic-border-focus: #59BFFF;
+  --semantic-border-critical: #FF5C5C;
+
+  /* Component Semantics */
+  --semantic-card-bg: rgba(16, 26, 46, 0.7);
+  --semantic-card-border: rgba(137, 147, 166, 0.18);
+  --semantic-card-hover-bg: rgba(22, 34, 56, 0.85);
+  --semantic-card-hover-border: rgba(89, 191, 255, 0.4);
+
+  --semantic-nav-bg: rgba(7, 10, 18, 0.85);
+  --semantic-nav-border: rgba(89, 191, 255, 0.3);
+
+  --semantic-input-bg: rgba(7, 10, 18, 0.9);
+  --semantic-input-border: rgba(137, 147, 166, 0.25);
+  --semantic-input-text: #F1F4FA;
+  --semantic-input-placeholder: rgba(137, 147, 166, 0.5);
+
+  --semantic-dropdown-bg: #101A2E;
+  --semantic-modal-bg: #101A2E;
+  --semantic-modal-backdrop: rgba(7, 10, 18, 0.85);
+
+  /* Elevation & Glow Tokens */
+  --glow-cosmic-sm: 0 0 12px rgba(89, 191, 255, 0.25);
+  --glow-cosmic-md: 0 0 24px rgba(89, 191, 255, 0.35);
+  --glow-nebula-md: 0 0 24px rgba(148, 124, 255, 0.3);
+  --shadow-panel: 0 16px 36px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.85);
+
+  /* System States */
+  --semantic-status-nominal-bg: rgba(46, 229, 157, 0.12);
+  --semantic-status-nominal-fg: #2EE59D;
+  --semantic-status-warning-bg: rgba(255, 179, 71, 0.12);
+  --semantic-status-warning-fg: #FFB347;
+  --semantic-status-critical-bg: rgba(255, 92, 92, 0.12);
+  --semantic-status-critical-fg: #FF5C5C;
+}
+
+/* ==========================================================================
+   TIER 2: SEMANTIC TOKENS — LIGHT MODE (AEROSPACE EDITORIAL)
+   ========================================================================== */
+html.light {
+  /* Surfaces */
+  --semantic-surface-canvas: #E9EEF4;
+  --semantic-surface-panel: #FFFFFF;
+  --semantic-surface-panel-solid: #FFFFFF;
+  --semantic-surface-panel-hover: #F8FAFC;
+  --semantic-surface-elevated: #DCE5EE;
+  --semantic-surface-glass: rgba(255, 255, 255, 0.88);
+  --semantic-surface-subtle: rgba(23, 38, 58, 0.05);
+
+  /* Typography Intent */
+  --semantic-text-primary: #17263A;
+  --semantic-text-secondary: #52657B;
+  --semantic-text-muted: #7E90A5;
+  --semantic-text-accent: #287DB5;
+  --semantic-text-inverse: #FFFFFF;
+
+  /* Action & Interaction */
+  --semantic-action-primary-bg: #287DB5;
+  --semantic-action-primary-fg: #FFFFFF;
+  --semantic-action-primary-hover: #1E6B9E;
+  --semantic-action-primary-active: #165680;
+  
+  --semantic-action-secondary-bg: #FFFFFF;
+  --semantic-action-secondary-fg: #17263A;
+  --semantic-action-secondary-border: #CCD6E1;
+  --semantic-action-secondary-hover-bg: #DCE5EE;
+
+  /* Borders & Dividers */
+  --semantic-border-subtle: #CCD6E1;
+  --semantic-border-active: rgba(40, 125, 181, 0.45);
+  --semantic-border-focus: #287DB5;
+  --semantic-border-critical: #DC2626;
+
+  /* Component Semantics */
+  --semantic-card-bg: #FFFFFF;
+  --semantic-card-border: #CCD6E1;
+  --semantic-card-hover-bg: #F8FAFC;
+  --semantic-card-hover-border: #287DB5;
+
+  --semantic-nav-bg: rgba(233, 238, 244, 0.90);
+  --semantic-nav-border: rgba(40, 125, 181, 0.28);
+
+  --semantic-input-bg: #FFFFFF;
+  --semantic-input-border: #CCD6E1;
+  --semantic-input-text: #17263A;
+  --semantic-input-placeholder: #7E90A5;
+
+  --semantic-dropdown-bg: #FFFFFF;
+  --semantic-modal-bg: #FFFFFF;
+  --semantic-modal-backdrop: rgba(23, 38, 58, 0.65);
+
+  /* Elevation & Glow Tokens */
+  --glow-cosmic-sm: 0 0 12px rgba(40, 125, 181, 0.15);
+  --glow-cosmic-md: 0 0 24px rgba(40, 125, 181, 0.20);
+  --glow-nebula-md: 0 0 24px rgba(124, 92, 252, 0.18);
+  --shadow-panel: 0 12px 28px rgba(23, 38, 58, 0.08);
+  --shadow-modal: 0 24px 60px rgba(23, 38, 58, 0.18);
+
+  /* System States (WCAG AA Calibrated) */
+  --semantic-status-nominal-bg: rgba(22, 163, 74, 0.12);
+  --semantic-status-nominal-fg: #15803D;
+  --semantic-status-warning-bg: rgba(217, 119, 6, 0.12);
+  --semantic-status-warning-fg: #B45309;
+  --semantic-status-critical-bg: rgba(220, 38, 38, 0.12);
+  --semantic-status-critical-fg: #B91C1C;
+}

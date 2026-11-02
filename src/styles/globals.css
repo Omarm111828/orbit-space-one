@@ -1,0 +1,248 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-void-black: var(--semantic-surface-canvas);
+  --color-void-surface: var(--semantic-surface-elevated);
+  --color-navy-panel: var(--semantic-card-bg);
+  --color-navy-hover: var(--semantic-card-hover-bg);
+  --color-cosmic-blue: var(--semantic-text-accent);
+  --color-cosmic-hover: var(--semantic-action-primary-hover);
+  --color-nebula-purple: var(--color-nebula-400);
+  --color-moon-white: var(--semantic-text-primary);
+  --color-stardust-gray: var(--semantic-text-secondary);
+  --color-status-nominal: var(--semantic-status-nominal-fg);
+  --color-status-warning: var(--semantic-status-warning-fg);
+  --color-status-critical: var(--semantic-status-critical-fg);
+  
+  --font-display: var(--font-space-grotesk);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+/* =============================================================================
+   BASE RESETS & TYPOGRAPHY DEFAULTS
+   ============================================================================= */
+html {
+  background-color: var(--semantic-surface-canvas);
+  color: var(--semantic-text-primary);
+  font-family: var(--font-inter);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-color: var(--semantic-surface-canvas);
+  color: var(--semantic-text-primary);
+  min-height: 100vh;
+}
+
+/* Headings default to Space Grotesk */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-space-grotesk);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--semantic-text-primary);
+  margin: 0;
+}
+
+/* Monospace telemetry */
+code, kbd, samp, pre, .telemetry-mono {
+  font-family: var(--font-jetbrains-mono);
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* =============================================================================
+   GLASS PANEL UTILITIES (THEME ADAPTIVE)
+   ============================================================================= */
+.glass-panel {
+  background: var(--semantic-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--semantic-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+
+.glass-panel-interactive {
+  background: var(--semantic-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--semantic-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  transition: all 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  background: var(--semantic-card-hover-bg);
+  border-color: var(--semantic-card-hover-border);
+}
+
+/* Universal accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--semantic-border-focus);
+  outline-offset: 2px;
+}
+
+/* =============================================================================
+   THEME TRANSITIONS (250MS, PREFERS-REDUCED-MOTION RESPECTED)
+   ============================================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html, body,
+  header, nav, footer, main,
+  [role="region"],
+  [role="tablist"],
+  [role="dialog"] {
+    transition: background-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+                color 250ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* =============================================================================
+   LIGHT MODE OVERRIDES FOR EXISTING HARDCODED UTILITIES
+   Guarantees all six pages render cleanly with the approved light theme
+   ============================================================================= */
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.light {
+  /* Primary & Secondary Typography */
+  .text-\[\#F1F4FA\] {
+    color: var(--semantic-text-primary) !important;
+  }
+  .text-\[\#8993A6\] {
+    color: var(--semantic-text-secondary) !important;
+  }
+  .text-\[\#A0ABBD\],
+  .text-\[\#A2ABBD\],
+  .text-\[\#5E697E\] {
+    color: var(--semantic-text-secondary) !important;
+  }
+  .text-\[\#59BFFF\] {
+    color: var(--semantic-text-accent) !important;
+  }
+
+  /* Surfaces & Backgrounds (except elements explicitly marked .preserve-dark) */
+  .bg-\[\#070A12\]:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#070A12\]\/60:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#070A12\]\/80:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#070A12\]\/85:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#070A12\]\/90:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#070A12\]\/95:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#0B0E17\]:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#0B0E17\]\/80:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#0B0E17\]\/90:not(.preserve-dark):not(.preserve-dark *) {
+    background-color: var(--semantic-surface-canvas) !important;
+  }
+
+  .bg-\[\#101A2E\]:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/60:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/70:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/80:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/85:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/90:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#101A2E\]\/95:not(.preserve-dark):not(.preserve-dark *) {
+    background-color: var(--semantic-surface-panel) !important;
+  }
+
+  .bg-\[\#162238\]:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#162238\]\/85:not(.preserve-dark):not(.preserve-dark *) {
+    background-color: var(--semantic-surface-elevated) !important;
+  }
+
+  /* Gradient Card Overrides */
+  .from-\[\#101A2E\].to-\[\#070A12\],
+  .bg-gradient-to-br.from-\[\#101A2E\].to-\[\#070A12\] {
+    background-image: none !important;
+    background-color: var(--semantic-surface-panel) !important;
+  }
+
+  /* Buttons & Active Elements */
+  .bg-\[\#59BFFF\]:not(.preserve-dark):not(.preserve-dark *) {
+    background-color: var(--semantic-action-primary-bg) !important;
+    color: var(--semantic-action-primary-fg) !important;
+  }
+  .bg-\[\#59BFFF\]\/10:not(.preserve-dark):not(.preserve-dark *),
+  .bg-\[\#59BFFF\]\/15:not(.preserve-dark):not(.preserve-dark *) {
+    background-color: rgba(40, 125, 181, 0.12) !important;
+    color: var(--semantic-text-accent) !important;
+  }
+
+  /* Borders & Dividers */
+  .border-\[\#8993A6\]\/15:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#8993A6\]\/20:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#8993A6\]\/25:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#8993A6\]\/30:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#8993A6\]\/40:not(.preserve-dark):not(.preserve-dark *) {
+    border-color: var(--semantic-border-subtle) !important;
+  }
+
+  .border-\[\#59BFFF\]\/20:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#59BFFF\]\/25:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#59BFFF\]\/30:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#59BFFF\]\/40:not(.preserve-dark):not(.preserve-dark *),
+  .border-\[\#59BFFF\]\/50:not(.preserve-dark):not(.preserve-dark *) {
+    border-color: var(--semantic-border-active) !important;
+  }
+
+  /* Hover States */
+  .hover\:bg-\[\#F1F4FA\]\/5:hover,
+  .hover\:bg-\[\#F1F4FA\]\/10:hover {
+    background-color: var(--semantic-surface-elevated) !important;
+  }
+  .hover\:text-\[\#F1F4FA\]:hover {
+    color: var(--semantic-text-primary) !important;
+  }
+  .hover\:bg-\[\#162238\]\/85:hover {
+    background-color: var(--semantic-surface-elevated) !important;
+  }
+
+  /* Shadows */
+  .shadow-\[0_16px_36px_rgba\(0\,0\,0\,0\.55\)\],
+  .shadow-\[0_16px_36px_rgba\(0\,0\,0\,0\.7\)\],
+  .shadow-\[0_20px_40px_rgba\(0\,0\,0\,0\.6\)\],
+  .shadow-\[0_20px_50px_rgba\(0\,0\,0\,0\.9\)\] {
+    box-shadow: var(--shadow-panel) !important;
+  }
+  .shadow-\[0_24px_64px_rgba\(0\,0\,0\,0\.85\)\] {
+    box-shadow: var(--shadow-modal) !important;
+  }
+}
+
+/* =============================================================================
+   ORBITAL ANIMATIONS
+   ============================================================================= */
+@keyframes orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.9); }
+}
+
+.animate-orbit-pulse {
+  animation: orbit-pulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

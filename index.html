@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070A12" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="robots" content="index, follow" />
+    
+    <!-- Primary Meta Tags -->
+    <title>ORBIT — Your Universe. Your Journey.</title>
+    <meta name="title" content="ORBIT — Your Universe. Your Journey." />
+    <meta name="description" content="ORBIT: Premium commercial spaceflight. Private low-Earth orbital stays, lunar trajectories, and deep Martian exploration engineered for civilian explorers." />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ORBIT — Your Universe. Your Journey." />
+    <meta property="og:description" content="Experience human spaceflight beyond borders. Private orbital luxury, lunar flybys, and interplanetary exploration." />
+    <meta property="og:site_name" content="ORBIT" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="ORBIT — Your Universe. Your Journey." />
+    <meta property="twitter:description" content="Experience human spaceflight beyond borders. Private orbital luxury, lunar flybys, and interplanetary exploration." />
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    
+    <!-- Zero-Flash Theme Initialization Script -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('orbit-theme');
+          var theme = (stored === 'light' || stored === 'dark') ? stored : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', theme === 'light' ? '#E9EEF4' : '#070A12');
+          var metaScheme = document.querySelector('meta[name="color-scheme"]');
+          if (metaScheme) metaScheme.setAttribute('content', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Favicon (Minimal SVG Orbital Mark) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="bg-[var(--semantic-surface-canvas,#070A12)] text-[var(--semantic-text-primary,#F1F4FA)] antialiased selection:bg-[#59BFFF] selection:text-[#070A12]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
